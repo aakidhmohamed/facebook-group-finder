@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=400" />
+  <title>FB Group Finder</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-icon">
+        <img src="icons/icon48.png" alt="icon" width="28" height="28" />
+      </div>
+      <div>
+        <h1>FB Group Finder</h1>
+        <p class="subtitle">Search &amp; Export Facebook Groups</p>
+      </div>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-section">
+      <label for="keywords">Keywords <span class="hint">(one per line)</span></label>
+      <textarea id="keywords" rows="4" placeholder="minimart Maldives&#10;retail business Sri Lanka"></textarea>
+
+      <div class="options-row">
+        <div class="option">
+          <label for="maxResults">Max results / keyword</label>
+          <input type="number" id="maxResults" value="15" min="1" max="50" />
+        </div>
+        <div class="option">
+          <label for="delay">Delay (sec)</label>
+          <input type="number" id="delay" value="4" min="1" max="15" step="0.5" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="searchBtn" class="btn-primary">
+          <span class="btn-icon">🔍</span> Search Groups
+        </button>
+        <button id="stopBtn" class="btn-stop hidden">
+          ⏹ Stop
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progressSection" class="progress-section hidden">
+      <div class="progress-bar-track">
+        <div id="progressBar" class="progress-bar-fill" style="width: 0%"></div>
+      </div>
+      <p id="statusText" class="status-text">Initializing…</p>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results-section hidden">
+      <div class="results-header">
+        <h2>Results <span id="resultCount" class="badge">0</span></h2>
+        <button id="downloadBtn" class="btn-secondary">
+          ⬇ Download CSV
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Group Name</th>
+              <th>Members</th>
+              <th>Privacy</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Error display -->
+    <div id="errorBox" class="error-box hidden"></div>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
